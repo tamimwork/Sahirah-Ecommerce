@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Cash on Delivery | SAHIRAH</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <main>
+    <section class="page-banner" style="background-image:url('images/banners/promo-silk-waves.jpg');">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Bag</a> / <span>Checkout</span></nav>
+        <h1>Checkout</h1>
+        <div class="ornamental-divider"><span>&#10022;</span></div>
+      </div>
+    </section>
+    <div class="section">
+    <div class="container">
+
+      <div class="product-detail-grid">
+        <form class="form-card" id="checkout-form">
+          <h3 style="margin-bottom:16px;">Delivery Details</h3>
+          <input type="text" id="co-hp" class="honeypot" tabindex="-1" autocomplete="off">
+
+          <div class="form-group">
+            <label for="co-name">Full Name *</label>
+            <input type="text" id="co-name" class="form-control" required placeholder="e.g. Ayesha Rahman">
+          </div>
+          <div class="form-group">
+            <label for="co-phone">Mobile Number (Bangladesh) *</label>
+            <input type="tel" id="co-phone" class="form-control" required placeholder="01XXXXXXXXX">
+            <div class="error-text" id="co-phone-err"></div>
+          </div>
+          <div class="form-group">
+            <label for="co-email">Email (Optional)</label>
+            <input type="email" id="co-email" class="form-control" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="co-city">City / District *</label>
+            <select id="co-city" class="form-control" required>
+              <option value="Dhaka">Dhaka (Delivery ৳ 70)</option>
+              <option value="Chattogram">Chattogram (Delivery ৳ 130)</option>
+              <option value="Sylhet">Sylhet (Delivery ৳ 130)</option>
+              <option value="Rajshahi">Rajshahi (Delivery ৳ 130)</option>
+              <option value="Khulna">Khulna (Delivery ৳ 130)</option>
+              <option value="Other">Other District (Delivery ৳ 130)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="co-address">Full Address *</label>
+            <textarea id="co-address" class="form-control" rows="3" required placeholder="House, Road, Area..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="co-notes">Order Notes (Optional)</label>
+            <input type="text" id="co-notes" class="form-control" placeholder="Any delivery instructions">
+          </div>
+
+          <div style="padding:12px;background:var(--champagne);border:var(--border-gold);border-radius:var(--radius);margin-bottom:18px;">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:var(--maroon);">
+              <input type="radio" name="payment" value="cod" checked> Cash on Delivery (Pay when you receive)
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="co-submit" style="width:100%;">Place Order</button>
+        </form>
+
+        <div class="form-card" style="height:fit-content;">
+          <h3 style="margin-bottom:16px;">Order Summary</h3>
+          <div id="co-items" style="margin-bottom:16px;padding-bottom:12px;border-bottom:var(--border-gold);"></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span>Subtotal</span><strong id="co-subtotal" class="price-nowrap">৳ 0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+            <span>Delivery Charge</span><strong id="co-delivery" class="price-nowrap">৳ 0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:var(--border-gold);font-size:1.2rem;">
+            <strong>Total</strong><strong id="co-total" class="price-nowrap" style="color:var(--maroon);">৳ 0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

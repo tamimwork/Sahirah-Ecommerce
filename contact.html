@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | SAHIRAH</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Get in Touch</span>
+        <h1>Contact Us</h1>
+        <div class="ornamental-divider"><span>&#10022;</span></div>
+        <p>We are here to assist you with sizing, orders, and styling inquiries.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="product-detail-grid">
+          <form class="form-card" id="contact-form">
+            <h3 style="margin-bottom:16px;">Send a Message</h3>
+            <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off">
+            <div class="form-group">
+              <label for="ct-name">Name *</label>
+              <input type="text" id="ct-name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="ct-email">Email *</label>
+              <input type="email" id="ct-email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="ct-phone">Phone *</label>
+              <input type="tel" id="ct-phone" name="phone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="ct-msg">Message / Complaint *</label>
+              <textarea id="ct-msg" name="message" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+
+          <div class="form-card">
+            <h3 style="margin-bottom:16px;">Visit or Reach Us</h3>
+            <p style="margin-bottom:12px;"><i class="fa-solid fa-location-dot" style="color:var(--gold);margin-right:8px;"></i> House 12, Road 4, Banani, Dhaka 1213, Bangladesh</p>
+            <p style="margin-bottom:12px;"><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px;"></i> +880 1700-000000</p>
+            <p style="margin-bottom:20px;"><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px;"></i> hello@sahirah.com</p>
+            <img src="images/about/atelier-workshop.jpg" alt="SAHIRAH Studio" style="border-radius:var(--radius);border:var(--border-gold);width:100%;aspect-ratio:16/9;object-fit:cover;" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

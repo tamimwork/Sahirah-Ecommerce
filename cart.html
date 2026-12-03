@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | SAHIRAH</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <main id="cart-page-root">
+    <section class="page-banner" style="background-image:url('images/banners/promo-silk-waves.jpg');">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Shopping Bag</span></nav>
+        <h1>Your Shopping Bag</h1>
+        <div class="ornamental-divider"><span>&#10022;</span></div>
+      </div>
+    </section>
+    <div class="section">
+    <div class="container">
+
+      <div id="cart-page-content">
+        <div class="cart-mobile-list" id="cart-mobile-list"></div>
+        <div class="cart-desktop-wrap" style="overflow-x:auto;margin-bottom:28px;">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-items-body"></tbody>
+          </table>
+        </div>
+
+        <div class="form-card" style="max-width:440px;margin-left:auto;">
+          <h3 style="margin-bottom:14px;">Order Summary</h3>
+          <div class="form-group">
+            <label for="cart-delivery-area">Delivery Area</label>
+            <select id="cart-delivery-area" class="form-control">
+              <option value="inside">Inside Dhaka (৳ 70)</option>
+              <option value="outside">Outside Dhaka (৳ 130)</option>
+            </select>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span>Subtotal</span><strong id="cart-subtotal" class="price-nowrap">৳ 0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+            <span>Delivery</span><strong id="cart-delivery" class="price-nowrap">৳ 0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:var(--border-gold);font-size:1.15rem;margin-bottom:18px;">
+            <strong>Total</strong><strong id="cart-total" class="price-nowrap" style="color:var(--maroon);">৳ 0</strong>
+          </div>
+          <a href="checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
