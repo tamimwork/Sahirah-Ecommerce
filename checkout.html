@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout — Cash on Delivery | SAHIRAH</title>
+  <title>Checkout | SAHIRAH</title>
   <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,12 +46,6 @@
           <div class="form-group">
             <label for="co-city">City / District *</label>
             <select id="co-city" class="form-control" required>
-              <option value="Dhaka">Dhaka (Delivery ৳ 70)</option>
-              <option value="Chattogram">Chattogram (Delivery ৳ 130)</option>
-              <option value="Sylhet">Sylhet (Delivery ৳ 130)</option>
-              <option value="Rajshahi">Rajshahi (Delivery ৳ 130)</option>
-              <option value="Khulna">Khulna (Delivery ৳ 130)</option>
-              <option value="Other">Other District (Delivery ৳ 130)</option>
             </select>
           </div>
           <div class="form-group">
@@ -63,27 +57,38 @@
             <input type="text" id="co-notes" class="form-control" placeholder="Any delivery instructions">
           </div>
 
-          <div style="padding:12px;background:var(--champagne);border:var(--border-gold);border-radius:var(--radius);margin-bottom:18px;">
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:var(--maroon);">
-              <input type="radio" name="payment" value="cod" checked> Cash on Delivery (Pay when you receive)
-            </label>
+          <h3 style="margin-bottom:8px;">50% Advance Payment</h3>
+          <p class="pay-note">Send <strong class="js-advance"></strong> to our account below, then enter your number and Transaction ID. We verify each payment manually.</p>
+          <div id="pay-methods" class="pay-methods"></div>
+          <div id="pay-info" class="pay-info" style="display:none;"></div>
+          <div class="form-group">
+            <label for="co-sender" id="co-sender-label">Your payment number *</label>
+            <input type="text" id="co-sender" class="form-control" required>
           </div>
-
-          <button type="submit" class="btn btn-primary" id="co-submit" style="width:100%;">Place Order</button>
+          <div class="form-group">
+            <label for="co-trx">Transaction ID *</label>
+            <input type="text" id="co-trx" class="form-control" required maxlength="30" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary" id="co-submit" style="width:100%;">Submit Order</button>
+          <p class="pay-note" style="margin:12px 0 0;">No account needed. <a href="account.html">Create one</a> to keep your history.</p>
         </form>
 
         <div class="form-card" style="height:fit-content;">
           <h3 style="margin-bottom:16px;">Order Summary</h3>
           <div id="co-items" style="margin-bottom:16px;padding-bottom:12px;border-bottom:var(--border-gold);"></div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-            <span>Subtotal</span><strong id="co-subtotal" class="price-nowrap">৳ 0</strong>
+          <div class="coupon-row">
+            <input type="text" id="co-coupon" class="form-control" placeholder="Coupon code" aria-label="Coupon code">
+            <button type="button" class="btn btn-secondary btn-sm" id="co-coupon-btn">Apply</button>
           </div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <span>Delivery Charge</span><strong id="co-delivery" class="price-nowrap">৳ 0</strong>
-          </div>
-          <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:var(--border-gold);font-size:1.2rem;">
-            <strong>Total</strong><strong id="co-total" class="price-nowrap" style="color:var(--maroon);">৳ 0</strong>
-          </div>
+          <p class="pay-note" id="co-coupon-msg" role="status"></p>
+          <div class="sum-row "><span>Regular price</span><strong id="co-regular"></strong></div>
+          <div class="sum-row "><span>Product discount</span><strong id="co-saving"></strong></div>
+          <div class="sum-row "><span>Price after discount</span><strong id="co-subtotal"></strong></div>
+          <div class="sum-row "><span>Coupon discount</span><strong id="co-coupon-off"></strong></div>
+          <div class="sum-row "><span>Delivery charge</span><strong id="co-delivery"></strong></div>
+          <div class="sum-row sum-row--total"><span>Total</span><strong id="co-total"></strong></div>
+          <div class="sum-row sum-row--advance"><span>Pay now (50% of products)</span><strong class="js-advance"></strong></div>
+          <div class="sum-row "><span>Due on delivery</span><strong id="co-due"></strong></div>
         </div>
       </div>
     </div>
@@ -95,6 +100,7 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
   <script src="js/components.js"></script>
   <script src="js/main.js"></script>
 </body>

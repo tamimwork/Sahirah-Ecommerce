@@ -19,6 +19,16 @@
     return `<a href="${href}" class="${cls} ${isActive ? "is-active" : ""}">${label}</a>`;
   }
 
+  function productsMenu(activePage, isMobile) {
+    const links = [["coming-soon.html", "Coming Soon Products"], ["discount.html", "Discount Products"], ["wishlist.html", "Wishlist"]];
+    const cls = isMobile ? "mobile-drawer__link" : "main-nav__link";
+    const active = links.some((l) => l[0] === activePage);
+    return `<div class="nav-sub">
+      <button type="button" class="${cls} nav-sub__toggle ${active ? "is-active" : ""}" aria-expanded="false">Products <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="nav-sub__menu">${links.map((l) => `<a href="${l[0]}" class="${activePage === l[0] ? "is-active" : ""}">${l[1]}</a>`).join("")}</div>
+    </div>`;
+  }
+
   function getLogoSvg(variant) {
     const isFooter = variant === "footer";
     const primary = isFooter ? "#E3C98F" : "#5A0A1A";
@@ -123,7 +133,7 @@
       ? ""
       : `
       <div class="top-bar" id="top-bar">
-        <span>BLACK FRIDAY SALE – Up to 50% OFF | Cash on Delivery All Over Bangladesh</span>
+        <span>BLACK FRIDAY SALE – Up to 50% OFF | Delivery All Over Bangladesh</span>
         <button type="button" class="top-bar__close" id="top-bar-close" aria-label="Close announcement">&times;</button>
       </div>`;
 
@@ -144,6 +154,7 @@
             <ul class="main-nav__list">
               <li>${navLink("index.html", "Home", activePage, false)}</li>
               <li>${navLink("collections.html", "Collections", activePage, false)}</li>
+              <li>${productsMenu(activePage, false)}</li>
               <li>${navLink("new-arrival.html", "New Arrival", activePage, false)}</li>
               <li>${navLink("about.html", "About Us", activePage, false)}</li>
               <li>${navLink("contact.html", "Contact", activePage, false)}</li>
@@ -179,10 +190,12 @@
         <nav class="mobile-drawer__nav">
           ${navLink("index.html", "Home", activePage, true)}
           ${navLink("collections.html", "Collections", activePage, true)}
+          ${productsMenu(activePage, true)}
           ${navLink("new-arrival.html", "New Arrival", activePage, true)}
           ${navLink("about.html", "About Us", activePage, true)}
           ${navLink("contact.html", "Contact", activePage, true)}
           ${navLink("cart.html", "Shopping Bag", activePage, true)}
+          ${navLink("account.html", "My Account", activePage, true)}
         </nav>
       </aside>
 
@@ -214,25 +227,6 @@
           </div>
         </div>
       </aside>
-
-      <!-- Account Modal (Visual Only) -->
-      <div class="modal" id="account-modal" role="dialog" aria-label="Account">
-        <button type="button" class="modal__close js-modal-close" aria-label="Close modal">&times;</button>
-        <div style="text-align:center;margin-bottom:18px;">
-          <span class="eyebrow">Member Access</span>
-          <h3>Welcome to SAHIRAH</h3>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin-top:6px;">Customer accounts &amp; order history are coming soon. You can checkout as a guest anytime with Cash on Delivery.</p>
-        </div>
-        <div class="form-group">
-          <label for="acc-email">Email</label>
-          <input type="email" id="acc-email" class="form-control" placeholder="you@example.com" disabled>
-        </div>
-        <div class="form-group">
-          <label for="acc-pass">Password</label>
-          <input type="password" id="acc-pass" class="form-control" placeholder="••••••••" disabled>
-        </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" disabled>Coming Soon</button>
-      </div>
 
       <!-- Quick Select Modal (for Add to Cart from cards) -->
       <div class="modal" id="quick-select-modal" role="dialog" aria-label="Select Size and Color">
@@ -271,7 +265,7 @@
               <h4 class="footer-heading">Customer Care</h4>
               <ul class="footer-links">
                 <li><a href="cart.html">Shopping Bag</a></li>
-                <li><a href="checkout.html">Cash on Delivery</a></li>
+                <li><a href="account.html">My Account</a></li>
                 <li><a href="collections.html?c=party-wear">Party Wear</a></li>
                 <li><a href="collections.html?c=bridal-occasion">Bridal &amp; Occasion</a></li>
               </ul>
@@ -286,7 +280,7 @@
             </div>
           </div>
           <div class="footer-bottom">
-            <p>&copy; ${new Date().getFullYear()} SAHIRAH. All rights reserved. | Cash on Delivery All Over Bangladesh</p>
+            <p>&copy; ${new Date().getFullYear()} SAHIRAH. All rights reserved. | Delivery All Over Bangladesh</p>
           </div>
         </div>
       </footer>
@@ -309,6 +303,11 @@
       const $toast = $(`<div class="toast ${isError ? "toast--error" : ""}">${msg}</div>`);
       $("#toast-container").append($toast);
       setTimeout(() => $toast.fadeOut(300, () => $toast.remove()), 2800);
+    },
+    openCart: function () {
+      this.closeAllOverlays();
+      $("#ui-backdrop, #cart-drawer").addClass("is-open");
+      $("body").addClass("no-scroll");
     },
     closeAllOverlays: function () {
       $("#ui-backdrop, #mobile-drawer, #cart-drawer, #search-overlay, .modal").removeClass("is-open");
@@ -402,8 +401,7 @@
 
     // Account modal
     $(document).on("click", "#account-open", function () {
-      window.SAH_UI.closeAllOverlays();
-      $("#ui-backdrop, #account-modal").addClass("is-open");
+      window.location.href = "account.html";
     });
 
     $(document).on("click", "#ui-backdrop, .js-modal-close", window.SAH_UI.closeAllOverlays);

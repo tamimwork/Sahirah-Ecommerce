@@ -9,9 +9,10 @@ define('SITE_NAME', 'SAHIRAH');
 define('SITE_URL', 'https://yourdomain.com');
 define('NOTIFY_SECRET', 'CHANGE_THIS_TO_A_STRONG_SECRET_KEY');
 
-define('DELIVERY_INSIDE_DHAKA', 70);
+define('DELIVERY_INSIDE_DHAKA', 80);
 define('DELIVERY_OUTSIDE_DHAKA', 130);
 define('RATE_LIMIT_SECONDS', 15);
+define('ADVANCE_PERCENT', 50);
 
 /**
  * Send JSON response and exit.

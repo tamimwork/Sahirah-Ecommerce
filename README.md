@@ -1,7 +1,7 @@
 # SAHIRAH — Luxury Women's Imported Dress Ecommerce
 
 **Tagline:** Live Your Dream Enough  
-**Payment:** Cash on Delivery (All Over Bangladesh)  
+**Payment:** 50% advance via bKash, Nagad or bank (manual verification)  
 **Tech Stack:** HTML5, CSS3, jQuery 3.x, Slick Slider (CDN), Plain PHP 8+
 
 ## Folder Structure
@@ -10,7 +10,7 @@
 - `new-arrival.html` — New arrivals grid
 - `product.html?slug=...` — Product detail page with gallery, size/color, size guide, related items
 - `cart.html` — Shopping bag with Inside/Outside Dhaka delivery selector
-- `checkout.html` — Cash on Delivery checkout form
+- `checkout.html` — Checkout with coupon and 50% advance payment
 - `order-success.html` — Order confirmation page
 - `about.html`, `contact.html`, `404.html`
 - `css/style.css` — Single main stylesheet with CSS variables

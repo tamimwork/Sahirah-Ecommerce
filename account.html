@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | SAHIRAH</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <main>
+    <section class="page-banner"><div class="container"><h1>My Account</h1><div class="ornamental-divider"><span>&#10022;</span></div></div></section>
+    <section class="section"><div class="container"><div id="account-root">
+      <div id="account-form-wrap" class="form-card account-card">
+        <form id="account-form"><div class="form-group"><label for="ac-name">Name</label><input type="text" id="ac-name" class="form-control" required></div><div class="form-group"><label for="ac-email">Email</label><input type="email" id="ac-email" class="form-control" required></div><div class="form-group"><label for="ac-phone">Phone</label><input type="tel" id="ac-phone" class="form-control" required></div><button type="submit" class="btn btn-primary" style="width:100%;">Open My Account</button></form>
+        <p class="pay-note" style="margin-top:12px;">Your history is saved in this browser on this device.</p>
+      </div>
+      <div id="account-panel" style="display:none;">
+        <div class="account-head"><div><h2 id="account-hello"></h2><p id="account-contact"></p></div><button type="button" class="btn btn-secondary btn-sm" id="account-logout">Log out</button></div>
+        <h3>My orders</h3><div id="hist-orders"></div>
+        <h3>Added to cart</h3><div class="hist-grid" id="hist-carted"></div>
+        <h3>Recently viewed</h3><div class="hist-grid" id="hist-viewed"></div>
+      </div>
+    </div></div></section>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

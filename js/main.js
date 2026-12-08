@@ -42,17 +42,20 @@
           `<span class="color-dot" style="background-color:${c.hex};" title="${c.name}"></span>`
       )
       .join("");
-    const badge = p.newArrival ? '<span class="product-card__badge">NEW</span>' : "";
+    const badge = p.comingSoon ? '<span class="product-card__badge">COMING SOON</span>' : p.newArrival ? '<span class="product-card__badge">NEW</span>' : "";
+    const off = window.SAH_SHOP.discount(p);
+    const saleBadge = off ? `<span class="sale-badge">-${off}%</span>` : "";
     const isSingleVariant = (p.sizes || []).length === 1 && (p.colors || []).length === 1;
     const quickCartBtn = isSingleVariant
       ? `<button type="button" class="product-card__quick-cart js-quick-single" data-id="${p.id}" aria-label="Quick add to cart"><i class="fa-solid fa-bag-shopping"></i></button>`
-      : `<a href="product.html?slug=${p.slug}" class="product-card__quick-cart" aria-label="Select options"><i class="fa-solid fa-bag-shopping"></i></a>`;
+      : `<button type="button" class="product-card__quick-cart js-quick-add" data-id="${p.id}" aria-label="Add to cart"><i class="fa-solid fa-bag-shopping"></i></button>`;
 
     return `
       <article class="product-card">
         <svg class="bot-card-corner" aria-hidden="true"><use href="#bot-corner"/></svg>
+        ${window.SAH_SHOP.heart(p.id)}
         <a href="product.html?slug=${p.slug}" class="product-card__media">
-          ${badge}
+          ${badge}${saleBadge}
           <img src="${p.images.front}" alt="${p.name}" class="product-card__img" style="object-position:${focus};" loading="lazy">
           <img src="${backImg}" alt="${p.name} alternate view" class="product-card__img product-card__img--hover" style="object-position:${focus};" loading="lazy">
         </a>
@@ -64,7 +67,7 @@
           </div>
           <div class="color-dots">${dotsHtml}</div>
           <div class="product-card__actions">
-            <a href="product.html?slug=${p.slug}" class="btn btn-primary btn-sm btn-order-now">ORDER NOW</a>
+            <a href="product.html?slug=${p.slug}" class="btn btn-primary btn-sm btn-order-now">${p.comingSoon ? "PRE ORDER" : "ORDER NOW"}</a>
             ${quickCartBtn}
           </div>
         </div>
@@ -132,8 +135,8 @@
     const p = PRODUCTS.find((item) => item.id === id);
     const size = $(".js-qs-size.is-active").data("val") || (p.sizes && p.sizes[0]) || "M";
     const color = $(".js-qs-color.is-active").data("val") || (p.colors && p.colors[0].name) || "Default";
-    window.SAH_CART.add(p, size, color, 1);
     window.SAH_UI.closeAllOverlays();
+    window.SAH_CART.add(p, size, color, 1);
   });
 
   // =========================================================================
@@ -319,6 +322,7 @@
       $("#filter-price-val").text(window.SAH_CART.formatPrice(maxPrice));
 
       let list = PRODUCTS.filter((p) => {
+        if (p.comingSoon) return false;
         if (cols.length && !cols.includes(p.collection)) return false;
         if (sizes.length && !sizes.some((s) => p.sizes.includes(s))) return false;
         if (fabrics.length && !fabrics.includes(p.fabric)) return false;
@@ -395,6 +399,11 @@
     $("#pd-model").text(product.modelInfo);
     $("#pd-care").text(product.care);
     $("#pd-desc, #pd-tab-desc-text").text(product.description);
+
+    if (product.comingSoon) {
+      $("#pd-stock-badge").text("Coming Soon: open for pre-order");
+      $("#pd-buy-now, #pd-sticky-order").text("PRE ORDER");
+    }
 
     const waNum = (window.SAH_CONFIG && window.SAH_CONFIG.contact && window.SAH_CONFIG.contact.whatsapp) || "8801700000000";
     $("#pd-wa-order").attr("href", `https://wa.me/${waNum}?text=${encodeURIComponent("Hi SAHIRAH, I want to order: " + product.name + " (" + product.sku + ")")}`);
@@ -474,10 +483,9 @@
 
     $("#pd-add-cart").on("click", () => addCurrent(false));
     $("#pd-buy-now, #pd-sticky-order").on("click", () => addCurrent(true));
-    $("#pd-wishlist-btn").on("click", function () {
-      $(this).find("i").toggleClass("fa-regular fa-solid");
-      window.SAH_UI.showToast("Saved to wishlist");
-    });
+    $("#pd-wishlist-btn").addClass("js-wish").attr("data-id", product.id);
+    window.SAH_SHOP.syncHearts();
+    window.SAH_SHOP.log("viewed", product.id);
     $("#open-size-guide").on("click", () => {
       window.SAH_UI.closeAllOverlays();
       $("#ui-backdrop, #size-guide-modal").addClass("is-open");
@@ -536,7 +544,7 @@
 
     function renderCartPage() {
       const items = window.SAH_CART.getItems();
-      const area = $("#cart-delivery-area").val() || "inside";
+      const area = $("#cart-delivery-area").val() === "Dhaka" ? "inside" : "outside";
       const totals = window.SAH_CART.getTotals(area);
 
       if (!items.length) {
@@ -610,98 +618,12 @@
       window.SAH_CART.remove($(this).data("idx"));
       renderCartPage();
     });
-    $("#cart-delivery-area").on("change", renderCartPage);
-    renderCartPage();
-  }
-
-  // =========================================================================
-  // CHECKOUT PAGE
-  // =========================================================================
-  function initCheckoutPage() {
-    if (!$("#checkout-form").length) return;
-
-    function updateSummary() {
-      const items = window.SAH_CART.getItems();
-      const city = $("#co-city").val();
-      const area = city === "Dhaka" ? "inside" : "outside";
-      const totals = window.SAH_CART.getTotals(area);
-
-      $("#co-items").html(
-        items
-          .map(
-            (i) =>
-              `<div class="co-item-row">
-                <span class="co-item-row__name">${i.name}<br><small style="color:var(--text-muted);font-weight:400;">${i.size} · ${i.color} · Qty ${i.qty} × ${window.SAH_CART.formatPrice(i.price)}</small></span>
-                <span class="co-item-row__price">${window.SAH_CART.formatPrice(i.price * i.qty)}</span>
-              </div>`
-          )
-          .join("")
-      );
-      $("#co-subtotal").text(window.SAH_CART.formatPrice(totals.subtotal));
-      $("#co-delivery").text(window.SAH_CART.formatPrice(totals.delivery));
-      $("#co-total").text(window.SAH_CART.formatPrice(totals.total));
-    }
-
-    $("#co-city").on("change", updateSummary);
-    updateSummary();
-
-    $("#checkout-form").on("submit", function (e) {
-      e.preventDefault();
-      const items = window.SAH_CART.getItems();
-      if (!items.length) {
-        window.SAH_UI.showToast("Your cart is empty.", true);
-        return;
-      }
-
-      const phone = $("#co-phone").val().trim();
-      if (!/^01[3-9]\d{8}$/.test(phone)) {
-        $("#co-phone-err").text("Please enter a valid 11-digit Bangladesh mobile number (01XXXXXXXXX).");
-        return;
-      }
-      $("#co-phone-err").text("");
-
-      const city = $("#co-city").val();
-      const totals = window.SAH_CART.getTotals(city === "Dhaka" ? "inside" : "outside");
-      const payload = {
-        customer: {
-          name: $("#co-name").val().trim(),
-          phone: phone,
-          email: $("#co-email").val().trim(),
-          address: $("#co-address").val().trim(),
-          city: city,
-          notes: $("#co-notes").val().trim()
-        },
-        items: items,
-        subtotal: totals.subtotal,
-        delivery: totals.delivery,
-        total: totals.total,
-        website: $("#co-hp").val()
-      };
-
-      const $btn = $("#co-submit").prop("disabled", true).text("Placing Order...");
-      $.ajax({
-        url: "api/order.php",
-        method: "POST",
-        contentType: "application/json",
-        data: JSON.stringify(payload),
-        dataType: "json"
-      })
-        .done((res) => {
-          if (res.success) {
-            window.SAH_CART.clear();
-            window.location.href = `order-success.html?order=${encodeURIComponent(res.orderNo)}`;
-          } else {
-            window.SAH_UI.showToast(res.message || "Could not place order.", true);
-            $btn.prop("disabled", false).text("Place Order");
-          }
-        })
-        .fail(() => {
-          // Fallback for static preview without PHP
-          const demoOrder = "SAH-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-DEMO";
-          window.SAH_CART.clear();
-          window.location.href = `order-success.html?order=${demoOrder}`;
-        });
+    window.SAH_SHOP.fillDistricts($("#cart-delivery-area"));
+    $("#cart-delivery-area").on("change", function () {
+      window.SAH_SHOP.setDistrict(this.value);
+      renderCartPage();
     });
+    renderCartPage();
   }
 
   // =========================================================================
@@ -711,6 +633,8 @@
     if (!$("#order-number-display").length) return;
     const orderNo = getQueryParam("order") || "SAH-CONFIRMED";
     $("#order-number-display").text(orderNo);
+    const adv = Number(getQueryParam("adv")), due = Number(getQueryParam("due"));
+    if (adv) $("#order-pay-info").text(`Advance submitted: ${window.SAH_CART.formatPrice(adv)}. Due on delivery: ${window.SAH_CART.formatPrice(due)}.`);
   }
 
   function initContactPage() {
@@ -826,13 +750,15 @@
     }
   }
 
+  window.SAH_SHOP.card = renderProductCard;
+
   $(document).ready(function () {
     initHomePage();
     initCollectionsPage();
     initNewArrivalPage();
     initProductPage();
     initCartPage();
-    initCheckoutPage();
+    window.SAH_SHOP.initCheckout();
     initOrderSuccessPage();
     initContactPage();
     initScrollReveal();

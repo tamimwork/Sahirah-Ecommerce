@@ -8,7 +8,13 @@ window.SAH_CART = (function ($) {
   function getItems() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      const items = raw ? JSON.parse(raw) : [];
+      // always use the current catalogue price
+      items.forEach((i) => {
+        const p = (window.SAH_PRODUCTS || []).find((x) => x.id === i.id);
+        if (p) i.price = p.price;
+      });
+      return items;
     } catch (e) {
       return [];
     }
@@ -48,6 +54,8 @@ window.SAH_CART = (function ($) {
     if (window.SAH_UI && window.SAH_UI.showToast) {
       window.SAH_UI.showToast("Added to cart");
     }
+    $(document).trigger("sahirah:added", [product]);
+    if (window.SAH_UI && window.SAH_UI.openCart) window.SAH_UI.openCart();
   }
 
   function remove(index) {
@@ -75,7 +83,7 @@ window.SAH_CART = (function ($) {
     const count = items.reduce((sum, i) => sum + i.qty, 0);
     const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
     const deliveryCfg = (window.SAH_CONFIG && window.SAH_CONFIG.delivery) || {
-      insideDhaka: 70,
+      insideDhaka: 80,
       outsideDhaka: 130
     };
     const delivery =

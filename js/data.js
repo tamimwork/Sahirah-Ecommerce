@@ -12,7 +12,7 @@ window.SAH_CONFIG = {
   tagline: "Live Your Dream Enough",
   badge: "IMPORTED",
   delivery: {
-    insideDhaka: 70,
+    insideDhaka: 80,
     outsideDhaka: 130
   },
   contact: {
@@ -26,6 +26,84 @@ window.SAH_CONFIG = {
     instagram: "https://instagram.com/sahirah"
   }
 };
+
+// 50% advance. DEMO values: replace numbers, bank details and QR images with your real ones.
+window.SAH_PAYMENT = {
+  advancePercent: 50,
+  methods: [
+    { id: "bkash", logo: "images/payment/bkash-logo.png", icon: "fa-mobile-screen", name: "bKash", qr: "images/payment/bkash-qr.png", info: [["bKash number (Send Money)", "01000000000 (demo)"]] },
+    { id: "nagad", logo: "images/payment/nagad-logo.png", icon: "fa-wallet", name: "Nagad", qr: "images/payment/nagad-qr.png", info: [["Nagad number (Send Money)", "01000000000 (demo)"]] },
+    { id: "bank", logo: "images/payment/bank-logo.png", icon: "fa-building-columns", name: "Bank Transfer", info: [["Bank", "Demo Bank"], ["Account name", "SAHIRAH"], ["Account number", "0000000000000 (demo)"], ["Branch", "Demo Branch"]] }
+  ]
+};
+
+// Coupons (the server reads these too, so keep one coupon per line in this format)
+window.SAH_COUPONS = [
+  { code: "SAH10", type: "percent", value: 10, min: 0 },
+  { code: "SAVE500", type: "flat", value: 500, min: 5000 }
+];
+
+// Coming Soon products (open for pre-order). Edit name, price, sizes, colors and images here.
+window.SAH_COMING_SOON = [
+  {
+    id: 201,
+    slug: "ivory-bridal-ensemble",
+    name: "Ivory Bridal Ensemble",
+    price: 12500,
+    collection: "bridal-occasion",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "As Pictured", hex: "#C9A25B" }],
+    fabric: "Silk",
+    description: "Ivory Bridal Ensemble is coming soon. Pre-order now with a 50% advance. We will confirm the delivery date with you.",
+    images: { front: "images/collections/bridal-occasion.jpg" },
+    comingSoon: true,
+    dateAdded: "2026-12-08"
+  },
+  {
+    id: 202,
+    slug: "winter-layered-dress",
+    name: "Winter Layered Dress",
+    price: 6800,
+    collection: "winter-wear",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "As Pictured", hex: "#C9A25B" }],
+    fabric: "Velvet",
+    description: "Winter Layered Dress is coming soon. Pre-order now with a 50% advance. We will confirm the delivery date with you.",
+    images: { front: "images/collections/winter-wear.jpg" },
+    comingSoon: true,
+    dateAdded: "2026-12-08"
+  },
+  {
+    id: 203,
+    slug: "evening-party-edit",
+    name: "Evening Party Edit",
+    price: 7200,
+    collection: "party-wear",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "As Pictured", hex: "#C9A25B" }],
+    fabric: "Georgette",
+    description: "Evening Party Edit is coming soon. Pre-order now with a 50% advance. We will confirm the delivery date with you.",
+    images: { front: "images/collections/party-wear.jpg" },
+    comingSoon: true,
+    dateAdded: "2026-12-08"
+  },
+  {
+    id: 204,
+    slug: "heritage-festive-set",
+    name: "Heritage Festive Set",
+    price: 8500,
+    collection: "ethnic-traditional",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [{ name: "As Pictured", hex: "#C9A25B" }],
+    fabric: "Silk",
+    description: "Heritage Festive Set is coming soon. Pre-order now with a 50% advance. We will confirm the delivery date with you.",
+    images: { front: "images/collections/ethnic-traditional.jpg" },
+    comingSoon: true,
+    dateAdded: "2026-12-08"
+  }
+];
+
+window.SAH_DISTRICTS = ("Bagerhat,Bandarban,Barguna,Barishal,Bhola,Bogura,Brahmanbaria,Chandpur,Chapainawabganj,Chattogram,Chuadanga,Cox's Bazar,Cumilla,Dhaka,Dinajpur,Faridpur,Feni,Gaibandha,Gazipur,Gopalganj,Habiganj,Jamalpur,Jashore,Jhalokathi,Jhenaidah,Joypurhat,Khagrachhari,Khulna,Kishoreganj,Kurigram,Kushtia,Lakshmipur,Lalmonirhat,Madaripur,Magura,Manikganj,Meherpur,Moulvibazar,Munshiganj,Mymensingh,Naogaon,Narail,Narayanganj,Narsingdi,Natore,Netrokona,Nilphamari,Noakhali,Pabna,Panchagarh,Patuakhali,Pirojpur,Rajbari,Rajshahi,Rangamati,Rangpur,Satkhira,Shariatpur,Sherpur,Sirajganj,Sunamganj,Sylhet,Tangail,Thakurgaon").split(",");
 
 window.SAH_COLLECTIONS = [
   {
@@ -156,7 +234,6 @@ window.SAH_PRODUCTS = [
     slug: "pastel-blue-cotton-kurti",
     name: "Pastel Blue Cotton Kurti",
     price: 2800,
-    oldPrice: 3400,
     collection: "casual-wear",
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     colors: [
@@ -204,7 +281,6 @@ window.SAH_PRODUCTS = [
     slug: "mustard-yellow-linen-midi-dress",
     name: "Mustard Yellow Linen Midi Dress",
     price: 4200,
-    oldPrice: 5000,
     collection: "casual-wear",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
@@ -227,7 +303,6 @@ window.SAH_PRODUCTS = [
     slug: "white-lace-summer-dress",
     name: "White Lace Summer Dress",
     price: 5900,
-    oldPrice: 7200,
     collection: "western-dress",
     sizes: ["XS", "S", "M", "L"],
     colors: [
@@ -315,6 +390,8 @@ window.SAH_STORIES = [
 ];
 
 
+window.SAH_PRODUCTS.push(...window.SAH_COMING_SOON);
+
 // Default extended fields for all products
 (window.SAH_PRODUCTS || []).forEach((p, idx) => {
   p.sku = p.sku || ("SAH-" + (1001 + idx));
@@ -327,9 +404,9 @@ window.SAH_STORIES = [
 
 // Easy-to-edit FAQ list (used on product.html + FAQPage JSON-LD)
 window.SAH_FAQ = [
-  { q: "How do I place an order?", a: "Select your size and color, click ORDER NOW, fill in your delivery address and phone number, and confirm. No advance payment is needed." },
-  { q: "Is Cash on Delivery available?", a: "Yes! We offer 100% Cash on Delivery all over Bangladesh. You pay only when the dress arrives at your door." },
-  { q: "What is the delivery time and charge?", a: "Inside Dhaka: 1-2 business days (৳ 70). Outside Dhaka: 3-5 business days (৳ 130)." },
+  { q: "How do I place an order?", a: "Select your size and color, click ORDER NOW, fill in your delivery address and phone number, and confirm. Pay a 50% advance by bKash, Nagad or bank transfer and enter the Transaction ID." },
+  { q: "How much advance do I pay?", a: "50% of the product price in advance. The remaining amount and delivery charge are paid when you receive the parcel." },
+  { q: "What is the delivery time and charge?", a: "Inside Dhaka: 1-2 business days (৳ 80). Outside Dhaka: 3-5 business days (৳ 130)." },
   { q: "Can I exchange or return if the size doesn't fit?", a: "Yes, we offer an easy 7-day size exchange if the dress is unworn with tags attached. Just message us on WhatsApp." },
   { q: "How do I choose my size?", a: "Click the 'Size Guide' link above the size buttons to check exact bust, waist, and hip measurements, or WhatsApp us for help." },
   { q: "Are the colors the same as the photos?", a: "Yes, we photograph our imported dresses in natural light. Slight screen brightness differences may occur." },
